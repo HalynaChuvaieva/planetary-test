@@ -148,7 +148,7 @@ function SolarSystem() {
                         className: "absolute left-1/2 top-1/2 z-10 h-[9%] w-[9%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-amber-400 shadow-[0_0_35px_rgba(251,191,36,0.85)]"
                     }, void 0, false, {
                         fileName: "[project]/apps/web/components/SolarSystem.tsx",
-                        lineNumber: 82,
+                        lineNumber: 81,
                         columnNumber: 9
                     }, this),
                     planets.map((planet)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -160,7 +160,7 @@ function SolarSystem() {
                             className: "pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/15"
                         }, `orbit-${planet.id}`, false, {
                             fileName: "[project]/apps/web/components/SolarSystem.tsx",
-                            lineNumber: 90,
+                            lineNumber: 88,
                             columnNumber: 11
                         }, this)),
                     planets.map((planet)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$apps$2f$web$2f$components$2f$PlanetNode$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
@@ -171,24 +171,16 @@ function SolarSystem() {
                             onDragEnd: handleDragEnd
                         }, planet.id, false, {
                             fileName: "[project]/apps/web/components/SolarSystem.tsx",
-                            lineNumber: 103,
+                            lineNumber: 100,
                             columnNumber: 11
                         }, this)),
-                    isLoading && planets.length === 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("output", {
-                        "aria-live": "polite",
-                        className: "absolute inset-0 z-40 flex items-center justify-center",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                            className: "rounded-md bg-slate-900/80 px-3 py-1.5 text-sm text-slate-300",
-                            children: "Завантаження позицій планет..."
-                        }, void 0, false, {
-                            fileName: "[project]/apps/web/components/SolarSystem.tsx",
-                            lineNumber: 118,
-                            columnNumber: 13
-                        }, this)
+                    isLoading && planets.length === 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                        className: "absolute left-1/2 top-1/2 z-40 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-md bg-slate-900/80 px-3 py-1.5 text-sm text-slate-300",
+                        children: "Завантаження позицій планет..."
                     }, void 0, false, {
                         fileName: "[project]/apps/web/components/SolarSystem.tsx",
-                        lineNumber: 114,
-                        columnNumber: 11
+                        lineNumber: 111,
+                        columnNumber: 13
                     }, this)
                 ]
             }, void 0, true, {

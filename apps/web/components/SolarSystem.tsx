@@ -77,15 +77,13 @@ export default function SolarSystem() {
         <figcaption className="sr-only">
           Орбіти та поточне розташування планет Сонячної системи
         </figcaption>
-
-        {/* Сонце в центрі */}
+        
         <span
           role="img"
           aria-label="Sun"
           className="absolute left-1/2 top-1/2 z-10 h-[9%] w-[9%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-amber-400 shadow-[0_0_35px_rgba(251,191,36,0.85)]"
         />
 
-        {/* Орбіти */}
         {planets.map((planet) => (
           <span
             key={`orbit-${planet.id}`}
@@ -98,7 +96,6 @@ export default function SolarSystem() {
           />
         ))}
 
-        {/* Планети */}
         {planets.map((planet) => (
           <PlanetNode
             key={planet.id}
@@ -110,16 +107,11 @@ export default function SolarSystem() {
           />
         ))}
 
-        {isLoading && planets.length === 0 && (
-          <output
-            aria-live="polite"
-            className="absolute inset-0 z-40 flex items-center justify-center"
-          >
-            <span className="rounded-md bg-slate-900/80 px-3 py-1.5 text-sm text-slate-300">
+        {isLoading && planets.length === 0 && 
+            <p className="absolute left-1/2 top-1/2 z-40 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-md bg-slate-900/80 px-3 py-1.5 text-sm text-slate-300">
               Завантаження позицій планет...
-            </span>
-          </output>
-        )}
+            </p>
+        }
       </figure>
     </section>
   );

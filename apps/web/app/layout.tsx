@@ -1,7 +1,7 @@
 import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import StoreProvider from '@/store/StoreProvider';
-import './globals.css';
+import './global.css';
 import Footer from '@/components/Footer';
 import Header from '@/components/Header';
 
