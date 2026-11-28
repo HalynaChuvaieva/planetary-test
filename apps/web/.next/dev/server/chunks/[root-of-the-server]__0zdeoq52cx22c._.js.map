@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 76, "column": 0}, "map": {"version":3,"sources":["file:///C:/Users/Lenovo/Desktop/planetary-test/apps/web/app/api/planets/route.ts"],"sourcesContent":["import { NextResponse } from 'next/server';\r\n\r\nexport async function GET() {\r\n  const res = await fetch(\r\n    'https://freehoroscopeapi.com/api/v1/planetary-positions?zodiac=tropical',\r\n    { cache: 'no-store' }\r\n  );\r\n  if (!res.ok) {\r\n    return NextResponse.json({ error: 'API error' }, { status: 500 });\r\n  }\r\n  const data = await res.json();\r\n  return NextResponse.json(data);\r\n}"],"names":["GET","res","fetch","cache","ok","json","error","status","data"],"mappings":";;;;AAAA;;AAEO,eAAeA;IACpB,MAAMC,MAAM,MAAMC,MAChB,2EACA;QAAEC,OAAO;IAAW;IAEtB,IAAI,CAACF,IAAIG,EAAE,EAAE;QACX,OAAO,gJAAY,CAACC,IAAI,CAAC;YAAEC,OAAO;QAAY,GAAG;YAAEC,QAAQ;QAAI;IACjE;IACA,MAAMC,OAAO,MAAMP,IAAII,IAAI;IAC3B,OAAO,gJAAY,CAACA,IAAI,CAACG;AAC3B"}}]
+}

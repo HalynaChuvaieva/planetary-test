@@ -1,0 +1,197 @@
+module.exports = [
+"[project]/apps/web/components/PlanetNode.tsx [app-ssr] (ecmascript)", ((__turbopack_context__) => {
+"use strict";
+
+__turbopack_context__.s([
+    "default",
+    ()=>PlanetNode
+]);
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/server/route-modules/app-page/vendored/ssr/react-jsx-dev-runtime.js [app-ssr] (ecmascript)");
+'use client';
+;
+function PlanetNode({ planet, isDragging, onDragStart, onDragMove, onDragEnd }) {
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+        type: "button",
+        "aria-label": `${planet.name} — ${Math.round(planet.angle)}°`,
+        onPointerDown: (e)=>onDragStart(planet.id, e),
+        onPointerMove: (e)=>onDragMove(planet.id, e),
+        onPointerUp: onDragEnd,
+        onPointerCancel: onDragEnd,
+        style: {
+            left: `${planet.xPercent}%`,
+            top: `${planet.yPercent}%`,
+            width: `${planet.sizePercent}%`,
+            height: `${planet.sizePercent}%`
+        },
+        className: `group absolute -translate-x-1/2 -translate-y-1/2 touch-none rounded-full shadow-md transition-transform ${planet.color} ${isDragging ? 'z-30 scale-125 cursor-grabbing ring-2 ring-white/80' : 'z-20 cursor-grab hover:scale-115'}`,
+        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+            className: `pointer-events-none absolute -top-7 left-1/2 -translate-x-1/2 whitespace-nowrap rounded bg-slate-900/90 px-2 py-0.5 text-[11px] font-medium text-slate-100 shadow transition-opacity ${isDragging ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`,
+            children: [
+                planet.name,
+                " (",
+                Math.round(planet.angle),
+                "°)"
+            ]
+        }, void 0, true, {
+            fileName: "[project]/apps/web/components/PlanetNode.tsx",
+            lineNumber: 43,
+            columnNumber: 7
+        }, this)
+    }, void 0, false, {
+        fileName: "[project]/apps/web/components/PlanetNode.tsx",
+        lineNumber: 22,
+        columnNumber: 5
+    }, this);
+}
+}),
+"[project]/apps/web/components/SolarSystem.tsx [app-ssr] (ecmascript)", ((__turbopack_context__) => {
+"use strict";
+
+__turbopack_context__.s([
+    "default",
+    ()=>SolarSystem
+]);
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/server/route-modules/app-page/vendored/ssr/react-jsx-dev-runtime.js [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/server/route-modules/app-page/vendored/ssr/react.js [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$apps$2f$web$2f$lib$2f$solarMath$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/apps/web/lib/solarMath.ts [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$apps$2f$web$2f$store$2f$planetsSlice$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/apps/web/store/planetsSlice.ts [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$apps$2f$web$2f$store$2f$hooks$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/apps/web/store/hooks.ts [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$apps$2f$web$2f$components$2f$PlanetNode$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/apps/web/components/PlanetNode.tsx [app-ssr] (ecmascript)");
+'use client';
+;
+;
+;
+;
+;
+;
+function SolarSystem() {
+    const dispatch = (0, __TURBOPACK__imported__module__$5b$project$5d2f$apps$2f$web$2f$store$2f$hooks$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useAppDispatch"])();
+    const { items: planets, status, error } = (0, __TURBOPACK__imported__module__$5b$project$5d2f$apps$2f$web$2f$store$2f$hooks$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useAppSelector"])((state)=>state.planets);
+    const containerRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useRef"])(null);
+    const [draggingId, setDraggingId] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(null);
+    (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useEffect"])(()=>{
+        if (status === 'idle') {
+            dispatch((0, __TURBOPACK__imported__module__$5b$project$5d2f$apps$2f$web$2f$store$2f$planetsSlice$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["fetchPlanets"])());
+        }
+    }, [
+        status,
+        dispatch
+    ]);
+    const updateAngleFromPointer = (id, clientX, clientY)=>{
+        const container = containerRef.current;
+        if (!container) return;
+        const rect = container.getBoundingClientRect();
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top + rect.height / 2;
+        const angle = (0, __TURBOPACK__imported__module__$5b$project$5d2f$apps$2f$web$2f$lib$2f$solarMath$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["cartesianToAngle"])(clientX - centerX, clientY - centerY);
+        dispatch((0, __TURBOPACK__imported__module__$5b$project$5d2f$apps$2f$web$2f$store$2f$planetsSlice$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["updatePlanetAngle"])({
+            id,
+            angle
+        }));
+    };
+    const handleDragStart = (id, e)=>{
+        e.currentTarget.setPointerCapture(e.pointerId);
+        setDraggingId(id);
+        updateAngleFromPointer(id, e.clientX, e.clientY);
+    };
+    const handleDragMove = (id, e)=>{
+        if (draggingId !== id) return;
+        updateAngleFromPointer(id, e.clientX, e.clientY);
+    };
+    const handleDragEnd = (e)=>{
+        if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+            e.currentTarget.releasePointerCapture(e.pointerId);
+        }
+        setDraggingId(null);
+    };
+    const isLoading = status === 'loading';
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
+        "aria-label": "Інтерактивна карта Сонячної системи",
+        className: "flex w-full flex-col items-center justify-center gap-4",
+        children: [
+            status === 'failed' && error && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                role: "alert",
+                className: "rounded-lg border border-red-500/40 bg-red-950/50 px-4 py-2 text-sm text-red-200",
+                children: error
+            }, void 0, false, {
+                fileName: "[project]/apps/web/components/SolarSystem.tsx",
+                lineNumber: 65,
+                columnNumber: 9
+            }, this),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("figure", {
+                ref: containerRef,
+                className: "relative aspect-square w-[min(92vw,74vh)] select-none rounded-full bg-[radial-gradient(circle_at_center,rgba(30,41,59,0.5)_0%,rgba(2,6,23,0)_72%)]",
+                children: [
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("figcaption", {
+                        className: "sr-only",
+                        children: "Орбіти та поточне розташування планет Сонячної системи"
+                    }, void 0, false, {
+                        fileName: "[project]/apps/web/components/SolarSystem.tsx",
+                        lineNumber: 77,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                        role: "img",
+                        "aria-label": "Sun",
+                        className: "absolute left-1/2 top-1/2 z-10 h-[9%] w-[9%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-amber-400 shadow-[0_0_35px_rgba(251,191,36,0.85)]"
+                    }, void 0, false, {
+                        fileName: "[project]/apps/web/components/SolarSystem.tsx",
+                        lineNumber: 82,
+                        columnNumber: 9
+                    }, this),
+                    planets.map((planet)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                            "aria-hidden": "true",
+                            style: {
+                                width: `${planet.orbitPercent * 2}%`,
+                                height: `${planet.orbitPercent * 2}%`
+                            },
+                            className: "pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/15"
+                        }, `orbit-${planet.id}`, false, {
+                            fileName: "[project]/apps/web/components/SolarSystem.tsx",
+                            lineNumber: 90,
+                            columnNumber: 11
+                        }, this)),
+                    planets.map((planet)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$apps$2f$web$2f$components$2f$PlanetNode$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
+                            planet: planet,
+                            isDragging: draggingId === planet.id,
+                            onDragStart: handleDragStart,
+                            onDragMove: handleDragMove,
+                            onDragEnd: handleDragEnd
+                        }, planet.id, false, {
+                            fileName: "[project]/apps/web/components/SolarSystem.tsx",
+                            lineNumber: 103,
+                            columnNumber: 11
+                        }, this)),
+                    isLoading && planets.length === 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("output", {
+                        "aria-live": "polite",
+                        className: "absolute inset-0 z-40 flex items-center justify-center",
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                            className: "rounded-md bg-slate-900/80 px-3 py-1.5 text-sm text-slate-300",
+                            children: "Завантаження позицій планет..."
+                        }, void 0, false, {
+                            fileName: "[project]/apps/web/components/SolarSystem.tsx",
+                            lineNumber: 118,
+                            columnNumber: 13
+                        }, this)
+                    }, void 0, false, {
+                        fileName: "[project]/apps/web/components/SolarSystem.tsx",
+                        lineNumber: 114,
+                        columnNumber: 11
+                    }, this)
+                ]
+            }, void 0, true, {
+                fileName: "[project]/apps/web/components/SolarSystem.tsx",
+                lineNumber: 73,
+                columnNumber: 7
+            }, this)
+        ]
+    }, void 0, true, {
+        fileName: "[project]/apps/web/components/SolarSystem.tsx",
+        lineNumber: 60,
+        columnNumber: 5
+    }, this);
+}
+}),
+];
+
+//# sourceMappingURL=apps_web_components_053xxfq8clhg9._.js.map

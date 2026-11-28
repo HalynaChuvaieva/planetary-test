@@ -1,0 +1,4 @@
+{
+  "/api/planets/route": "app/api/planets/route.js",
+  "/page": "app/page.js"
+}
