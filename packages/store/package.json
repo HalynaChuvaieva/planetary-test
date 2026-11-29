@@ -7,6 +7,9 @@
   "dependencies": {
     "@planetary/api": "*"
   },
+  "devDependencies": {
+    "@planetary/config": "*"
+  },
   "scripts": {
     "typecheck": "tsc --noEmit"
   }
