@@ -1,7 +1,7 @@
 'use client';
 
-import { fetchPlanets } from '@/store/planetsSlice';
-import { useAppDispatch, useAppSelector } from '@/store/hooks';
+import { fetchPlanets } from '@planetary/store';
+import { useAppDispatch, useAppSelector } from '@planetary/store';
 
 export default function Header() {
   const dispatch = useAppDispatch();

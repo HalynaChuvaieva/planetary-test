@@ -2,10 +2,15 @@
 
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
 
-import { useAppDispatch, useAppSelector } from '../../packages/store/hooks';
+import { cartesianToAngle } from '@planetary/api';
+import {
+  fetchPlanets,
+  updatePlanetAngle,
+  useAppDispatch,
+  useAppSelector,
+} from '@planetary/store';
+
 import PlanetNode from './PlanetNode';
-import { fetchPlanets, updatePlanetAngle } from '../../packages/store/planetsSlice';
-import { cartesianToAngle } from '../../packages/api/solarMath';
 
 export default function SolarSystem() {
   const dispatch = useAppDispatch();

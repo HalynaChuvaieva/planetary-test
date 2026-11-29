@@ -1,6 +1,6 @@
 'use client';
 
-import { PlanetData } from '@/lib/types/planet';
+import { PlanetData } from '@planetary/api';
 import type { PointerEvent } from 'react';
 
 interface PlanetNodeProps {

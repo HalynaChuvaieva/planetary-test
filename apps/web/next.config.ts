@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  transpilePackages: ['@planetary/api', '@planetary/store'],
   experimental: {
     agentFeedback: true,
   },
