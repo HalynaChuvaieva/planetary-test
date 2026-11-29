@@ -87,3 +87,5 @@ npm run lint
 npm run format:check
 npm run format
 ```
+## Деплой
+https://planetary-test.vercel.app
