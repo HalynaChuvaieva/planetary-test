@@ -1,36 +1,97 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Planetary Solar System Monorepo
+## Структура проєкту
 
-## Getting Started
+```text
+planetary-test/
+├── apps/
+│   ├── web/                 # Вебзастосунок (Next.js + Tailwind CSS v4)
+│   └── mobile/              # Мобільний застосунок (Expo + React Native + NativeWind v4)
+├── packages/
+│   ├── api/                 # @planetary/api — API-клієнт, типи, константи та математика орбіт
+│   ├── store/               # @planetary/store — Redux Toolkit store, planetsSlice, типізовані хуки
+│   └── config/              # @planetary/config — спільні конфіги TypeScript, ESLint та Prettier
+├── .github/
+│   └── workflows/
+│       └── ci.yml           # CI-пайплайн (npm ci, typecheck, lint)
+├── package.json             # Конфігурація npm workspaces та кореневі скрипти
+└── package-lock.json
 
-First, run the development server:
+## Встановлення залежностей
+
+Клонуйте репозиторій та встановіть залежності **з кореня проєкту**. Завдяки `npm workspaces` усі залежності для `apps/*` та зв'язки між внутрішніми пакетами (`@planetary/api`, `@planetary/store`, `@planetary/ui`, `@planetary/config`) встановляться автоматично:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone [https://github.com/HalynaChuvaieva/planetary-test.git](https://github.com/HalynaChuvaieva/planetary-test.git)
+cd planetary-test
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+> Для чистого відтворюваного встановлення строго за `package-lock.json` (наприклад, у CI) використовуйте:
+> ```bash
+> npm ci
+> ```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Запуск застосунків
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Усі наведені нижче команди виконуються **з кореневої директорії монорепозиторію**.
 
-## Learn More
+### 1. Вебверсія (`apps/web` — Next.js)
 
-To learn more about Next.js, take a look at the following resources:
+Запуск у режимі розробки:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm run dev:web
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Після запуску застосунок буде доступний за адресою `http://localhost:3000`.
 
-## Deploy on Vercel
+Продакшн-збірка та локальний запуск зібраної версії:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npm run build:web
+npm run start --workspace=apps/web
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### 2. Мобільна версія (`apps/mobile` — Expo / React Native)
+
+Запуск Metro Bundler у режимі розробки:
+
+```bash
+npm run dev:mobile
+```
+
+Додаткові режими запуску:
+
+- **З очищенням кешу Metro** (рекомендовано при першому запуску або після змін у конфігурації NativeWind / Tailwind):
+  ```bash
+  npm run dev:mobile -- -c
+  ```
+- **Через тунель** (якщо смартфон і комп'ютер у різних мережах або локальний порт блокується брандмауером):
+  ```bash
+  npm run dev:mobile -- --tunnel
+  ```
+- **Запуск на Android-емуляторі або iOS-симуляторі:**
+  ```bash
+  npm run android --workspace=apps/mobile
+  npm run ios --workspace=apps/mobile
+  ```
+
+#### Відкриття на фізичному пристрої (Expo Go)
+
+1. Підключіть смартфон і комп'ютер до однієї Wi-Fi мережі (або використовуйте режим `--tunnel`).
+2. Для **iOS**: авторизуйтеся в один і той самий акаунт Expo у застосунку **Expo Go** та локально в терміналі командою `npx expo login`.
+3. Відскануйте QR-код у терміналі (камерою на iOS або через сканер у Expo Go на Android) чи оберіть проєкт у розділі **Development servers** усередині Expo Go.
+
+## Додаткові команди (перевірка всього монорепозиторію)
+
+```bash
+# Перевірка типів TypeScript у всіх apps/* та packages/*
+npm run typecheck
+
+# Лінтинг коду (ESLint) по воркспейсах
+npm run lint
+
+# Перевірка та автоматичне форматування коду (Prettier)
+npm run format:check
+npm run format
+```
