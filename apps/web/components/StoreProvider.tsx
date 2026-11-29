@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { Provider } from 'react-redux';
-import { makeStore } from './store';
+import { makeStore } from '../../packages/store/store';
 
 export default function StoreProvider({
   children,

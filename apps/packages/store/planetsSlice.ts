@@ -1,11 +1,7 @@
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
-import {
-  parsePlanetsFromApi,
-  polarToPercent,
-} from '@/lib/solarMath';
-import { PlanetaryApiResponse, PlanetData } from '@/lib/types/planet';
-
-
+import { PlanetData } from '../api/types';
+import { polarToPercent } from '../api/solarMath';
+import {fetchPlanetaryPositions} from '../api/client'
 
 export type LoadingStatus = 'idle' | 'loading' | 'succeeded' | 'failed';
 
@@ -24,34 +20,19 @@ const initialState: PlanetsState = {
 };
 
 
-
-
-
-
 export const fetchPlanets = createAsyncThunk<
   PlanetData[],
-  void,
+  string | undefined,
   { rejectValue: string }
->('planets/fetchPlanets', async (_, { rejectWithValue }) => {
+>('planets/fetchPlanets', async (endpoint, { rejectWithValue }) => {
   try {
-    const res = await fetch('/api/planets', { cache: 'no-store' });
-
-    if (!res.ok) {
-      return rejectWithValue(`Помилка сервера: ${res.status}`);
-    }
-
-    const data: PlanetaryApiResponse = await res.json();
-    return parsePlanetsFromApi(data);
+    return await fetchPlanetaryPositions(endpoint);
   } catch (err) {
     return rejectWithValue(
       err instanceof Error ? err.message : 'Не вдалося завантажити дані планет'
     );
   }
 });
-
-
-
-
 
 
 const planetsSlice = createSlice({

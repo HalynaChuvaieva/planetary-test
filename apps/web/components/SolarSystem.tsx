@@ -1,13 +1,11 @@
 'use client';
 
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
-import { cartesianToAngle } from '@/lib/solarMath';
-import {
-  fetchPlanets,
-  updatePlanetAngle,
-} from '@/store/planetsSlice';
-import { useAppDispatch, useAppSelector } from '@/store/hooks';
+
+import { useAppDispatch, useAppSelector } from '../../packages/store/hooks';
 import PlanetNode from './PlanetNode';
+import { fetchPlanets, updatePlanetAngle } from '../../packages/store/planetsSlice';
+import { cartesianToAngle } from '../../packages/api/solarMath';
 
 export default function SolarSystem() {
   const dispatch = useAppDispatch();
@@ -19,10 +17,10 @@ export default function SolarSystem() {
   const [draggingId, setDraggingId] = useState<string | null>(null);
 
   useEffect(() => {
-    if (status === 'idle') {
-      dispatch(fetchPlanets());
-    }
-  }, [status, dispatch]);
+  if (status === 'idle') {
+    dispatch(fetchPlanets('/api/planets'));
+  }
+}, [status, dispatch]);
 
   const updateAngleFromPointer = (id: string, clientX: number, clientY: number) => {
     const container = containerRef.current;

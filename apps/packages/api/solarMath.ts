@@ -1,5 +1,5 @@
-import { PLANET_CONFIG, PlanetaryApiResponse, PlanetData, ZODIAC_SIGNS } from "./types/planet";
-
+import { PlanetaryApiResponse, PlanetData } from "./types";
+import {ZODIAC_SIGNS, PLANET_CONFIG} from './constants'
 export function polarToPercent(
   orbitPercent: number,
   angleDeg: number

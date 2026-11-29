@@ -28,7 +28,7 @@ export default function Header() {
 
         <button
           type="button"
-          onClick={() => dispatch(fetchPlanets())}
+          onClick={() => dispatch(fetchPlanets('/api/planets'))}
           disabled={isLoading}
           className="rounded-lg border border-slate-700 bg-slate-900 px-4 py-2 text-sm font-medium text-white transition hover:border-slate-500 hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-50"
         >

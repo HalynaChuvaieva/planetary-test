@@ -29,6 +29,6 @@
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
     "**/*.mts"
-  ],
+, "../packages/api/solarMath.ts", "../packages/api/types.ts"  ],
   "exclude": ["node_modules"]
 }
