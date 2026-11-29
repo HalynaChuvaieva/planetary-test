@@ -15,9 +15,8 @@ planetary-test/
 │       └── ci.yml           # CI-пайплайн (npm ci, typecheck, lint)
 ├── package.json             # Конфігурація npm workspaces та кореневі скрипти
 └── package-lock.json
-
+```
 ## Встановлення залежностей
-
 Клонуйте репозиторій та встановіть залежності **з кореня проєкту**. Завдяки `npm workspaces` усі залежності для `apps/*` та зв'язки між внутрішніми пакетами (`@planetary/api`, `@planetary/store`, `@planetary/ui`, `@planetary/config`) встановляться автоматично:
 
 ```bash
@@ -25,14 +24,7 @@ git clone [https://github.com/HalynaChuvaieva/planetary-test.git](https://github
 cd planetary-test
 npm install
 ```
-
-> Для чистого відтворюваного встановлення строго за `package-lock.json` (наприклад, у CI) використовуйте:
-> ```bash
-> npm ci
-> ```
-
 ## Запуск застосунків
-
 Усі наведені нижче команди виконуються **з кореневої директорії монорепозиторію**.
 
 ### 1. Вебверсія (`apps/web` — Next.js)
