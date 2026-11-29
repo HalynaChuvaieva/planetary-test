@@ -6,5 +6,8 @@
   "types": "./index.ts",
   "dependencies": {
     "@planetary/api": "*"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
   }
 }
